@@ -1,0 +1,15 @@
+{
+  "name": "axi_GPIO_app",
+  "type": "HOST",
+  "platform": "G:\\Xilinx\\Vivado\\2023.2\\projects\\ECE_520_Lab2_AXI_GPIO\\axi_gpio_vitas\\axi_gpio_platform\\export\\axi_gpio_platform\\axi_gpio_platform.xpfm",
+  "domain": "standalone_ps7_cortexa9_0",
+  "cpuInstance": "ps7_cortexa9_0",
+  "cpuType": "cortex-a9",
+  "os": "standalone",
+  "configuration": {
+    "componentType": "HOST",
+    "hostToolchainConfigurations": []
+  },
+  "domainRealName": "standalone_ps7_cortexa9_0",
+  "applicationFlow": "EMBEDDED"
+}

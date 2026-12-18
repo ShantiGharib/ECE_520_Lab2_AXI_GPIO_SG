@@ -1,0 +1,71 @@
+AXI_GPIO_0 = LEDs
+AXI_GPIO_1 = RGB_LED
+AXI_GPIO_2 = switches
+
+
+
+
+Next, update your application to perform the following. You will need to refer to the 
+xgpio.c source file and the xparameters.h header file. 
+• Initialize the AXI GPIO peripherals using their respective device IDs 
+• Configure the LEDs and the RGB LED as outputs 
+• Configure the switches as inputs 
+The RGB LED is driven by a 3-bit value written to the AXI GPIO #2 block. Each bit controls 
+one channel: 
+• Bit 0 (LSB) - Red 
+• Bit 1 - Green 
+• Bit 2 - Blue 
+Setting a bit to 1 will turn on the corresponding LED. For instance, writing 0x01 will turn 
+on the red LED, while writing 0x0 turns off the RGB LED. Multiple colors can be mixed by 
+setting more than one bit. 
+In addition, your software application must implement two counter modes on LED0 to 
+LED3. When SW0 and SW1 are both on while SW2 and SW3 are both off, the LEDs must 
+display a 4-bit binary counter that counts up from 0x0 to 0xF and wraps back to 0x0. 
+
+
+When SW2 and SW3 are both on while SW0 and SW1 are both off, the LEDs must display a 
+4-bit ring counter. Starting with only LED0 on, the active LED should shift one position to 
+the left on each update and wrap back around to LED0. Add some software delay between 
+iterations so that the counting sequence is visible. In both cases, the RGB LED should be off. 
+Continuously read the switch values and control the LEDs and RGB LED in the following 
+table. 
+Switch |    LED Output      | RGB LED 
+
+SW0 = 1      LED0 = 1           Red
+SW1 = 0 
+SW2 = 0 
+SW3 = 0 
+ 
+SW0 = 0      LED1 = 1          Green 
+SW1 = 1 
+SW2 = 0 
+SW3 = 0 
+
+SW0 = 0      LED2 = 1          Blue 
+SW1 = 0 
+SW2 = 1 
+SW3 = 0 
+
+SW0 = 0      LED3 = 1      White (R + G + B)
+SW1 = 0 
+SW2 = 0 
+SW3 = 1 
+ 
+SW0 = 1   Binary Counter    RGB LED OFF
+SW1 = 1 
+SW2 = 0 
+SW3 = 0 
+ 
+SW0 = 0   Ring Counter      RGB LED OFF 
+SW1 = 0 
+SW2 = 1 
+SW3 = 1 
+
+Any other   LEDs OFF        RGB LED OFF
+multiple 
+switch 
+combination
+
+No          LEDs OFF        RGB LED OFF
+switches     
+enabled  

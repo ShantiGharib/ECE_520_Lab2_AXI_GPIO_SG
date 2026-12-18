@@ -1,0 +1,3 @@
+domain_path: G:\Xilinx\Vivado\2023.2\projects\ECE_520_Lab2_AXI_GPIO\axi_gpio_vitas_part2\platform\export\platform\sw\standalone_ps7_cortexa9_0
+app_src_dir: G:\Xilinx\Vitis\2024.1\data\embeddedsw\lib\sw_apps\hello_world
+template: hello_world
